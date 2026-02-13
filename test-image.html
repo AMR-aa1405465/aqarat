@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Image Loading</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .test-container {
+            border: 2px solid #000;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        img {
+            max-width: 100%;
+            border: 1px solid #ccc;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #000;
+        }
+        .success { background: #90EE90; }
+        .error { background: #FFB6C1; }
+        .loading { background: #FFE4B5; }
+    </style>
+</head>
+<body>
+    <h1>Image Loading Test for Location 4</h1>
+    
+    <div class="test-container">
+        <h2>Test 1: Direct Image Load</h2>
+        <div id="status1" class="status loading">Loading...</div>
+        <img id="img1" src="http://localhost:5173/uploads/sanitized-image-1770928552685-614155371.webp" 
+             alt="Test Image"
+             onload="document.getElementById('status1').className='status success'; document.getElementById('status1').textContent='Image loaded successfully! Dimensions: ' + this.naturalWidth + 'x' + this.naturalHeight;"
+             onerror="document.getElementById('status1').className='status error'; document.getElementById('status1').textContent='Failed to load image';">
+    </div>
+
+    <div class="test-container">
+        <h2>Test 2: Fetch API Test</h2>
+        <div id="status2" class="status loading">Testing...</div>
+        <pre id="fetch-result"></pre>
+    </div>
+
+    <div class="test-container">
+        <h2>Test 3: Location API Test</h2>
+        <div id="status3" class="status loading">Testing...</div>
+        <pre id="api-result"></pre>
+    </div>
+
+    <script>
+        // Test 2: Fetch the image
+        fetch('http://localhost:5173/uploads/sanitized-image-1770928552685-614155371.webp')
+            .then(response => {
+                const status2 = document.getElementById('status2');
+                const result = document.getElementById('fetch-result');
+                
+                if (response.ok) {
+                    status2.className = 'status success';
+                    status2.textContent = 'Fetch successful!';
+                    result.textContent = `Status: ${response.status}\nContent-Type: ${response.headers.get('content-type')}\nContent-Length: ${response.headers.get('content-length')} bytes`;
+                } else {
+                    status2.className = 'status error';
+                    status2.textContent = 'Fetch failed!';
+                    result.textContent = `Status: ${response.status}`;
+                }
+            })
+            .catch(error => {
+                document.getElementById('status2').className = 'status error';
+                document.getElementById('status2').textContent = 'Fetch error!';
+                document.getElementById('fetch-result').textContent = error.toString();
+            });
+
+        // Test 3: Fetch location data
+        fetch('http://localhost:5173/api/locations/4')
+            .then(response => response.json())
+            .then(data => {
+                const status3 = document.getElementById('status3');
+                const result = document.getElementById('api-result');
+                
+                status3.className = 'status success';
+                status3.textContent = 'API call successful!';
+                result.textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(error => {
+                document.getElementById('status3').className = 'status error';
+                document.getElementById('status3').textContent = 'API error!';
+                document.getElementById('api-result').textContent = error.toString();
+            });
+    </script>
+</body>
+</html>

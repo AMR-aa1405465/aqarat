@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100%;
+  }
+  #root {
+    display: flex;
+    flex-direction: column;
+  }
+  #root > * {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  body {
+    @apply bg-brutal-cream text-brutal-black font-sans antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-black;
+  }
+}
+
+@layer components {
+  /* Header */
+  .brutal-header {
+    @apply bg-brutal-white border-b-3 border-brutal-black shadow-brutal-sm;
+  }
+  .brutal-header-inner {
+    @apply flex items-center justify-between gap-4 px-4 py-3 max-w-[1600px] mx-auto;
+  }
+  .brutal-header-subnav {
+    /* visually separate the second row from the header above */
+    @apply bg-brutal-cream border-t-3 border-brutal-black shadow-brutal-sm;
+  }
+  .brutal-header-subnav-inner {
+    @apply px-4 py-2 max-w-[1600px] mx-auto;
+  }
+  /* Tabs (match hbku-webapp feel: spaced pills + active highlight) */
+  .aqarat-tabs {
+    @apply flex items-center gap-3 min-w-0;
+  }
+  .aqarat-tabs-scroll {
+    @apply overflow-x-auto flex-1 justify-center;
+    scrollbar-width: thin;
+  }
+  .aqarat-tab {
+    @apply inline-flex items-center justify-center flex-shrink-0 whitespace-nowrap;
+    @apply px-4 py-2.5 min-h-[44px];
+    @apply font-extrabold text-base tracking-tight;
+    @apply rounded-lg border-2 border-transparent;
+    @apply transition-all;
+  }
+  .aqarat-tab:hover {
+    @apply bg-brutal-blue text-white border-brutal-black ring-2 ring-brutal-blue;
+  }
+  .aqarat-tab.aqarat-tab--active {
+    @apply bg-brutal-blue text-white border-brutal-black ring-2 ring-brutal-blue;
+  }
+  .aqarat-tab:active {
+    @apply translate-y-[3px];
+  }
+  .aqarat-tab--primary {
+    @apply text-lg font-black tracking-tight;
+  }
+  .aqarat-tab--secondary {
+    @apply text-base font-extrabold;
+  }
+  /* Secondary tabs (locations) have different color than primary */
+  .aqarat-tab--secondary {
+    @apply bg-brutal-white text-brutal-black border-brutal-black shadow-brutal-sm;
+  }
+  .aqarat-tab--secondary:hover {
+    @apply bg-brutal-yellow text-brutal-black border-brutal-black ring-0;
+  }
+  .aqarat-tab--secondary.aqarat-tab--active {
+    @apply bg-brutal-black text-brutal-cream border-brutal-black ring-0;
+  }
+  .brutal-logo {
+    @apply text-brutal-black no-underline hover:opacity-90 transition-opacity font-display;
+  }
+  .brutal-logo-icon {
+    @apply bg-brutal-yellow p-1.5 border-2 border-brutal-black shadow-brutal-sm;
+  }
+  .brutal-nav-tabs {
+    @apply flex-1 flex justify-center min-w-0;
+  }
+  .brutal-tab {
+    @apply border-2 border-brutal-black border-r-0 last:border-r-2 no-underline;
+  }
+  .brutal-tab-active {
+    @apply shadow-none;
+  }
+  .brutal-tab-inactive {
+    @apply shadow-brutal-sm active:shadow-none active:translate-x-[1px] active:translate-y-[1px];
+  }
+  .brutal-header-actions {
+    @apply flex items-center gap-2 flex-shrink-0;
+  }
+  .brutal-btn-icon {
+    @apply flex items-center gap-2 px-3 py-2 border-2 border-brutal-black bg-brutal-cream font-bold transition-all shadow-brutal-sm active:shadow-none active:translate-x-[1px] active:translate-y-[1px] hover:bg-brutal-yellow;
+  }
+  .brutal-btn-icon-alt {
+    @apply bg-brutal-blue text-brutal-black hover:bg-brutal-blue/90;
+  }
+
+  /* Cards & Buttons */
+  .brutal-card {
+    @apply border-2 border-brutal-black shadow-brutal bg-brutal-white p-4;
+  }
+  .brutal-btn {
+    @apply border-2 border-brutal-black shadow-brutal px-4 py-2 font-bold transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-none;
+  }
+  .brutal-btn-primary {
+    @apply brutal-btn bg-brutal-yellow hover:bg-brutal-yellow/90;
+  }
+  .brutal-input {
+    @apply border-2 border-brutal-black p-2 outline-none focus:ring-2 focus:ring-brutal-black focus:ring-offset-2 bg-brutal-white;
+  }
+}
+
+/* Leaflet: district polygons clickable → zoom into district */
+.leaflet-pane path.leaflet-interactive {
+  cursor: pointer;
+}
+
+/* Leaflet ghost pin styling */
+.aqarat-ghost-pin {
+  opacity: 0.7;
+  filter: saturate(1.2) brightness(1.1);
+}
+
+/* Red pin for satellite view (no default Leaflet icon bg) */
+.aqarat-red-pin {
+  background: none !important;
+  border: none !important;
+}
+
+/* Price + type label above markers when zoomed (above pin head) */
+.marker-price-tooltip {
+  background: #ffffff !important;
+  border: 2px solid #0A0A0A !important;
+  box-shadow: 2px 2px 0px 0px rgba(10, 10, 10, 1) !important;
+  color: #0A0A0A !important;
+  font-weight: 700 !important;
+  font-size: 0.7rem !important;
+  line-height: 1.15 !important;
+  padding: 2px 5px 3px !important;
+  margin-top: 0 !important;
+  white-space: nowrap !important;
+}
+.marker-price-tooltip::before {
+  border-top-color: #0A0A0A !important;
+}

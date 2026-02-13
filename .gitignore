@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets (never commit)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Build / compile
+dist/
+build/
+*.tsbuildinfo
+
+# Logs and runtime
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+.vscode/settings.json
+
+# Testing and coverage
+coverage/
+.nyc_output/
+
+# Optional: backup copies and user uploads (not the live DB)
+# DB is tracked; these are runtime/backup dirs
+backups/
+uploads/
+
+# =============================================================================
+# Database: SQLite files are NOT ignored so they can be versioned on GitHub.
+# Tracked paths: backend/aqarat.sqlite, backend/data/*.sqlite3 (if present).
+# =============================================================================
